@@ -239,6 +239,7 @@ export default function SettingsPage() {
         }
 
         await supabase.from('user_word_state').delete().eq('user_id', user.id);
+        await supabase.from('user_reader_progress').delete().eq('user_id', user.id);
         await supabase.from('sessions').delete().eq('user_id', user.id);
         await supabase.from('active_study_sessions').delete().eq('user_id', user.id);
         await supabase.from('user_usage_exercises').delete().eq('user_id', user.id);

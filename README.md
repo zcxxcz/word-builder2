@@ -5,6 +5,7 @@
 ## 功能概览
 
 - 邮箱/密码登录，所有学习数据存储在 Supabase。
+- 私人原著阅读从「今日」或「词表」进入，仅在当前账号有书时显示。支持原文点词、逐段中文译文、持续中英对照、分场景插画、部分词语动画、朗读和单独的认读复习。
 - 今日页展示全部到期复习数，并按最近学习速度推荐 30 分钟内的复习批次；`review_cap` 只限制单次复习批次，未复习完的到期词会继续顺延。
 - 新学从词表页发起，可按整词表、单元或逐词勾选选择；完成新词复习后才写入长期学习进度。
 - 学习页不提供选择题：新学先看认识卡（单词/音标/释义/例句，无对错）再输入英文拼写；复习先回想中文释义、再拼写，并增加中文场景句英译，要求用到目标词。
@@ -54,6 +55,7 @@ supabase secrets set DEEPSEEK_API_KEY=<your-key>
 ## Supabase 初始化
 
 1. 在 Supabase SQL Editor 中执行 `supabase/migration.sql`，创建表、索引和 RLS 策略。
+   原著阅读使用 `user_readers` 和 `user_reader_progress`。前者由管理员按账号私下导入，客户端只读，后者由用户保存阅读位置、对照偏好及认读记录。已有环境可单独执行迁移末尾的 Private illustrated readers 部分。不要把书稿、译文或插画放进 Git、公开索引或前端构建产物。
 2. 继续执行 `supabase/import_grade7a.sql` 和 `supabase/import_grade7b.sql`，导入七年级上/下册内置词表。
 3. 执行 `supabase/import_vocabulary_index.sql`，把已导入且来源可确认的七年级词汇同步到本地识别索引。
 4. 执行 `supabase/import_official_vocabulary.sql`，导入已核验的小学、初中、高中、CET-4 和 CET-6 词形/别名索引。脚本可重复执行，只替换这五个来源的数据。
@@ -158,6 +160,7 @@ VITE_SUPABASE_ANON_KEY=
 | `#/study?mode=review` | 沉浸式复习 |
 | `#/study?mode=new...` | 沉浸式新学，由词表页选择后进入 |
 | `#/wordlist` | 内置/自定义词表与新学选择 |
+| `#/reader/:slug` | 登录后读取当前账号的私人双语读本 |
 | `#/progress` | 学习进度 |
 | `#/settings` | 我的/设置 |
 | `#/admin` | 只读后台管理，仅管理员白名单可访问 |

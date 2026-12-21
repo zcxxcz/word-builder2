@@ -12,7 +12,7 @@ export default function TabBar() {
     const location = useLocation();
 
     // Hide tab bar during focused or non-primary screens.
-    if (location.pathname === '/study' || location.pathname === '/admin') return null;
+    if (location.pathname === '/study' || location.pathname === '/admin' || location.pathname.startsWith('/reader/')) return null;
 
     return (
         <nav className="tab-bar">

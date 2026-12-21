@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { useAuthStore } from './stores/authStore';
 import { THEMES, useThemeStore } from './stores/themeStore';
@@ -11,6 +11,7 @@ import WordlistPage from './pages/WordlistPage';
 import ProgressPage from './pages/ProgressPage';
 import SettingsPage from './pages/SettingsPage';
 import AdminPage from './pages/AdminPage';
+const ReaderPage = lazy(() => import('./reader/ReaderPage'));
 
 export default function App() {
   const { initialize } = useAuthStore();
@@ -26,6 +27,9 @@ export default function App() {
       <div className={`app ${themeClass}`}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/reader/:slug" element={
+            <ProtectedRoute><Suspense fallback={<div className="loading-screen">打开原著…</div>}><ReaderPage /></Suspense></ProtectedRoute>
+          } />
           <Route path="/" element={
             <ProtectedRoute><TodayPage /></ProtectedRoute>
           } />
