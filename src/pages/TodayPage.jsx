@@ -9,6 +9,7 @@ import { calculateStreak } from '../utils/streak';
 import { buildThirtyMinuteStudyPlan } from '../utils/progressStats';
 import { supabase } from '../lib/supabase';
 import './TodayPage.css';
+import ReaderLinks from '../reader/ReaderLinks';
 
 export default function TodayPage() {
     const { user } = useAuthStore();
@@ -151,6 +152,7 @@ export default function TodayPage() {
                     })}
                 </p>
             </header>
+            <ReaderLinks userId={user?.id} />
 
             {loading ? (
                 <div className="today-loading">

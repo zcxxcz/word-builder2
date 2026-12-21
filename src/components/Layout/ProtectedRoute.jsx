@@ -1,8 +1,9 @@
 import { useAuthStore } from '../../stores/authStore';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 
 export default function ProtectedRoute({ children }) {
     const { user, loading } = useAuthStore();
+    const { pathname } = useLocation();
 
     if (loading) {
         return (
@@ -14,7 +15,7 @@ export default function ProtectedRoute({ children }) {
     }
 
     if (!user) {
-        return <Navigate to="/login" replace />;
+        return <Navigate to="/login" state={{ reader: pathname.startsWith('/reader/') ? pathname : null }} replace />;
     }
 
     return children;

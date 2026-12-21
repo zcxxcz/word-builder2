@@ -20,6 +20,7 @@ import {
 import { expandWordKeyVariants } from '../utils/wordKeys';
 import { DEFAULT_SETTINGS, LEVEL_LABELS, LEVEL_SHORT_LABELS } from '../utils/constants';
 import './WordlistPage.css';
+import ReaderLinks from '../reader/ReaderLinks';
 
 const normalizeWord = (word) => (word || '').trim().toLowerCase();
 const usageVariantIndexes = [0, 1];
@@ -862,6 +863,7 @@ export default function WordlistPage() {
                 </div>
             </header>
 
+            {!selectedList && <ReaderLinks userId={user?.id} />}
             <div className="wordlist-tabs">
                 <button
                     className={`tab-btn ${activeTab === 'builtin' ? 'active' : ''}`}

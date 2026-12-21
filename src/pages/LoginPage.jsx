@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuthStore } from '../stores/authStore';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import './LoginPage.css';
 
 export default function LoginPage() {
@@ -12,7 +12,8 @@ export default function LoginPage() {
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState('');
 
-    if (user) return <Navigate to="/" replace />;
+    const { state } = useLocation();
+    if (user) return <Navigate to={state?.reader?.startsWith('/reader/') ? state.reader : '/'} replace />;
 
     const handleSubmit = async (e) => {
         e.preventDefault();

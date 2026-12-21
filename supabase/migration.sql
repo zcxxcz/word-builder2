@@ -960,3 +960,32 @@ ON CONFLICT (source_key) DO UPDATE SET
   source_url = EXCLUDED.source_url,
   attribution = EXCLUDED.attribution,
   updated_at = now();
+
+-- Private illustrated readers. Book data is provisioned separately, never bundled.
+create table if not exists public.user_readers (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  slug text not null,
+  title text not null,
+  content jsonb not null,
+  illustrations text[] not null default '{}',
+  primary key(user_id, slug)
+);
+create table if not exists public.user_reader_progress (
+  user_id uuid not null,
+  slug text not null,
+  progress jsonb not null default '{}',
+  updated_at timestamptz not null default now(),
+  primary key(user_id, slug),
+  foreign key(user_id, slug) references public.user_readers(user_id, slug) on delete cascade
+);
+alter table public.user_readers enable row level security;
+alter table public.user_reader_progress enable row level security;
+revoke all on public.user_readers, public.user_reader_progress from public, anon, authenticated;
+grant select on public.user_readers to authenticated;
+grant select, insert, update, delete on public.user_reader_progress to authenticated;
+drop policy if exists read_my_books on public.user_readers;
+create policy read_my_books on public.user_readers for select to authenticated
+  using ((select auth.uid()) = user_id);
+drop policy if exists manage_my_reading on public.user_reader_progress;
+create policy manage_my_reading on public.user_reader_progress for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);

@@ -244,6 +244,21 @@ body {
 }
 
 /* ===== Focus ===== */
+.reader-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 16px;
+  margin: 0 0 14px;
+  color: var(--text-primary);
+  background: var(--primary-alpha);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
